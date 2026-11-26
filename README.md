@@ -47,19 +47,6 @@ python3 -m netarchitect serve --host 127.0.0.1 --port 8000
 ```
 Then open `http://127.0.0.1:8000` in your browser to switch between presets, edit custom JSON parameters, test boundary error triggers, and download `.cfg` files.
 
-## Pushing to GitHub
-
-After downloading and extracting this folder locally:
-```bash
-cd netarchitect-cn-project
-git init
-git add .
-git commit -m "Initial commit: NetArchitect CIC-307 Computer Networks Mini-Project"
-git branch -M main
-git remote add origin https://github.com/<your-username>/netarchitect-cn-project.git
-git push -u origin main
-```
-
 ## Repository Structure
 
 ```text
