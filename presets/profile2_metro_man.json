@@ -1,0 +1,93 @@
+{
+  "project_name": "Profile 2: Metro MAN (HQ + 2 Remote FinTech Sites, 15-35km)",
+  "profile_id": "metro_man",
+  "topology_scale": "metro_man",
+  "site_count": 3,
+  "total_endpoints": 450,
+  "root_cidr": "10.20.0.0/22",
+  "autonomous_system_count": 1,
+  "cloud_vpc_connected": false,
+  "dual_homed_failover": true,
+  "max_latency_ms": 4.5,
+  "qos_required": true,
+  "ipsec_vpn_required": false,
+  "poe_ap_count": 30,
+  "local_asn": 65001,
+  "peer_asn": 65100,
+  "links": [
+    {
+      "name": "HQ_Access_Trading_Floor",
+      "role": "access",
+      "distance_m": 60.0,
+      "bandwidth_gbps": 10.0,
+      "requested_media": "auto",
+      "redundant": true,
+      "poe_required": true
+    },
+    {
+      "name": "EVPL_HQ_To_RemoteSite1_Colo",
+      "role": "man_uplink",
+      "distance_m": 22000.0,
+      "bandwidth_gbps": 10.0,
+      "requested_media": "auto",
+      "redundant": true,
+      "poe_required": false
+    },
+    {
+      "name": "EVPL_HQ_To_RemoteSite2_DR",
+      "role": "man_uplink",
+      "distance_m": 34000.0,
+      "bandwidth_gbps": 10.0,
+      "requested_media": "auto",
+      "redundant": true,
+      "poe_required": false
+    }
+  ],
+  "subnets": [
+    {
+      "name": "HQ_Trading_And_Users",
+      "vlan_id": 110,
+      "hosts_required": 240,
+      "department": "HQ Operations",
+      "security_zone": "internal",
+      "area_id": 0,
+      "poe_endpoints": 0
+    },
+    {
+      "name": "FinTech_Colo_Matching_Engine",
+      "vlan_id": 120,
+      "hosts_required": 110,
+      "department": "FinTech Colo",
+      "security_zone": "dmz",
+      "area_id": 0,
+      "poe_endpoints": 0
+    },
+    {
+      "name": "DR_Site_Replication",
+      "vlan_id": 130,
+      "hosts_required": 60,
+      "department": "Disaster Recovery",
+      "security_zone": "internal",
+      "area_id": 0,
+      "poe_endpoints": 0
+    },
+    {
+      "name": "Voice_Comms_LowLatency",
+      "vlan_id": 140,
+      "hosts_required": 30,
+      "department": "Dealing Desk Voice",
+      "security_zone": "voice",
+      "area_id": 0,
+      "poe_endpoints": 0
+    },
+    {
+      "name": "Metro_Core_Management",
+      "vlan_id": 199,
+      "hosts_required": 14,
+      "department": "NetOps",
+      "security_zone": "management",
+      "area_id": 0,
+      "poe_endpoints": 0
+    }
+  ]
+}

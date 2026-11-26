@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetArchitect — Algorithmic Network Planning &amp; Config Engine (CIC-307)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-strong: #0284c7;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; }
+    header .sub { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+    .badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    button {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--accent); color: var(--accent); }
+    button.primary {
+      background: var(--accent-strong);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    button.primary:hover { background: #0369a1; color: #fff; }
+    button.danger { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+    button.danger:hover { background: rgba(239, 68, 68, 0.15); }
+    textarea {
+      width: 100%;
+      min-height: 440px;
+      background: #020617;
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      resize: vertical;
+    }
+    .error-banner {
+      display: none;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid var(--danger);
+      color: #fecaca;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .kpi .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
+    .kpi .val { font-size: 1.15rem; font-weight: 700; margin-top: 4px; color: #fff; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      margin-top: 6px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; background: rgba(30, 41, 59, 0.6); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .rationale-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .rationale-list li {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+    pre.config-box {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      max-height: 420px;
+      overflow: auto;
+      font-size: 0.78rem;
+      color: #a5f3fc;
+      margin: 0;
+    }
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+    .table-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>NetArchitect — Recommendation &amp; Config Engine</h1>
+      <div class="sub">CIC-307 Computer Networks Mini-Project • Self-Explaining L1/L2/L3 &amp; Bitwise VLSM Planner</div>
+    </div>
+    <span class="badge">Zero-Overlap Bitwise VLSM • Cisco IOS 15.x</span>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Scenario &amp; JSON Parameters</h2>
+      <div class="btn-row">
+        <button onclick="loadPreset('campus_lan')">Profile 1: Campus LAN</button>
+        <button onclick="loadPreset('metro_man')">Profile 2: Metro MAN</button>
+        <button onclick="loadPreset('global_wan')">Profile 3: Global WAN</button>
+      </div>
+      <div class="btn-row">
+        <button class="danger" onclick="injectCopperViolation()">Test Copper &gt;100m Error</button>
+        <button class="danger" onclick="injectExhaustionError()">Test VLSM Exhaustion</button>
+      </div>
+      <textarea id="specInput" spellcheck="false"></textarea>
+      <div class="btn-row" style="margin-top: 12px; margin-bottom: 0;">
+        <button class="primary" style="flex: 1;" onclick="runEngine()">Run NetArchitect Engine</button>
+      </div>
+    </section>
+
+    <section class="stack">
+      <div id="errorBanner" class="error-banner"></div>
+
+      <div class="card">
+        <h2 id="planTitle">Architecture Overview</h2>
+        <div class="kpi-grid" id="kpiGrid"></div>
+      </div>
+
+      <div class="card">
+        <h2>L1/L2 Physical Media &amp; Optical Link Budget</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Link</th>
+                <th>Distance</th>
+                <th>Media &amp; Transceiver</th>
+                <th>Optical Budget</th>
+                <th>Engineering Justification</th>
+              </tr>
+            </thead>
+            <tbody id="mediaTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Bitwise VLSM Subnet Allocations</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>VLAN</th>
+                <th>Subnet</th>
+                <th>CIDR</th>
+                <th>Subnet Mask</th>
+                <th>Wildcard</th>
+                <th>Gateway</th>
+                <th>Broadcast</th>
+                <th>Util %</th>
+              </tr>
+            </thead>
+            <tbody id="vlsmTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Explainable Architectural Rationale Log</h2>
+        <ul class="rationale-list" id="rationaleList"></ul>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>Cisco IOS Configuration (Packet Tracer / GNS3)</span>
+          <span>
+            <button onclick="copyConfig()">Copy</button>
+            <button class="primary" onclick="downloadConfig()">Download .cfg</button>
+          </span>
+        </h2>
+        <pre id="configBox" class="config-box"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let PRESETS = {};
+    let LAST_PLAN = null;
+
+    async function init() {
+      const res = await fetch('/api/presets');
+      PRESETS = await res.json();
+      loadPreset('campus_lan');
+    }
+
+    function loadPreset(id) {
+      if (!PRESETS[id]) return;
+      document.getElementById('specInput').value = JSON.stringify(PRESETS[id], null, 2);
+      runEngine();
+    }
+
+    function injectCopperViolation() {
+      const spec = JSON.parse(document.getElementById('specInput').value);
+      spec.links[0].requested_media = 'copper';
+      spec.links[0].distance_m = 185;
+      document.getElementById('specInput').value = JSON.stringify(spec, null, 2);
+      runEngine();
+    }
+
+    function injectExhaustionError() {
+      const spec = JSON.parse(document.getElementById('specInput').value);
+      spec.root_cidr = '192.168.1.0/26';
+      document.getElementById('specInput').value = JSON.stringify(spec, null, 2);
+      runEngine();
+    }
+
+    async function runEngine() {
+      const banner = document.getElementById('errorBanner');
+      banner.style.display = 'none';
+      let payload;
+      try {
+        payload = JSON.parse(document.getElementById('specInput').value);
+      } catch (e) {
+        banner.textContent = 'Invalid JSON: ' + e.message;
+        banner.style.display = 'block';
+        return;
+      }
+      const res = await fetch('/api/plan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        banner.innerHTML = `<strong>${data.error_type || 'Error'}:</strong> ${data.message}`;
+        banner.style.display = 'block';
+        return;
+      }
+      LAST_PLAN = data;
+      renderPlan(data);
+    }
+
+    function renderPlan(plan) {
+      document.getElementById('planTitle').textContent = plan.spec.project_name;
+      const kpis = [
+        ['Routing Protocol', plan.routing_decision.l3_routing_protocol],
+        ['Summary CIDR', plan.vlsm_plan.summary_cidr_recommendation],
+        ['VLSM Utilization', plan.vlsm_plan.overall_utilization_pct + '%'],
+        ['Zero Overlap', plan.vlsm_plan.overlap_verified ? 'Verified ✓' : 'FAILED'],
+        ['Failover', plan.routing_decision.failover_mechanism.split('+')[0].trim()]
+      ];
+      document.getElementById('kpiGrid').innerHTML = kpis
+        .map(([l, v]) => `<div class="kpi"><div class="label">${l}</div><div class="val">${v}</div></div>`)
+        .join('');
+
+      document.getElementById('mediaTable').innerHTML = plan.media_decisions.map(m => {
+        const ob = m.optical_budget
+          ? `${m.optical_budget.total_loss_db} dB / ${m.optical_budget.power_budget_db} dB (+${m.optical_budget.margin_db} dB)`
+          : 'Copper (N/A)';
+        return `<tr>
+          <td><strong>${m.link_name}</strong><br><span style="color:var(--muted)">${m.role}</span></td>
+          <td class="mono">${m.distance_m >= 1000 ? (m.distance_m/1000).toFixed(1) + ' km' : m.distance_m + ' m'}</td>
+          <td>${m.media_type}<br><span style="color:var(--accent)">${m.transceiver}</span></td>
+          <td class="mono">${ob}</td>
+          <td>${m.justification}</td>
+        </tr>`;
+      }).join('');
+
+      document.getElementById('vlsmTable').innerHTML = plan.vlsm_plan.allocations.map(a => `
+        <tr>
+          <td class="mono">${a.vlan_id}</td>
+          <td>${a.name}</td>
+          <td class="mono">${a.cidr}</td>
+          <td class="mono">${a.subnet_mask}</td>
+          <td class="mono">${a.wildcard_mask}</td>
+          <td class="mono">${a.default_gateway}</td>
+          <td class="mono">${a.broadcast_address}</td>
+          <td class="mono">${a.utilization_pct}%</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('rationaleList').innerHTML = plan.rationale_log
+        .map(line => `<li>${line}</li>`)
+        .join('');
+
+      document.getElementById('configBox').textContent = plan.cisco_ios_config;
+    }
+
+    function copyConfig() {
+      if (!LAST_PLAN) return;
+      navigator.clipboard.writeText(LAST_PLAN.cisco_ios_config);
+    }
+
+    function downloadConfig() {
+      if (!LAST_PLAN) return;
+      const blob = new Blob([LAST_PLAN.cisco_ios_config], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${LAST_PLAN.spec.profile_id}_cisco_ios.cfg`;
+      a.click();
+    }
+
+    init();
+  </script>
+</body>
+</html>

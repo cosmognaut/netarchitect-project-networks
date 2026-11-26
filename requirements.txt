@@ -1,0 +1,3 @@
+# NetArchitect core engine, CLI, and Web Dashboard use Python 3.10+ standard library only.
+# Optional test runner (unittest also works with zero dependencies):
+pytest>=8.0.0

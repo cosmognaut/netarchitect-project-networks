@@ -1,0 +1,84 @@
+{
+  "project_name": "Custom Enterprise Branch (250 Endpoints)",
+  "profile_id": "custom_branch",
+  "topology_scale": "campus_lan",
+  "site_count": 2,
+  "total_endpoints": 250,
+  "root_cidr": "172.16.0.0/22",
+  "autonomous_system_count": 1,
+  "cloud_vpc_connected": false,
+  "dual_homed_failover": true,
+  "max_latency_ms": 10.0,
+  "qos_required": false,
+  "ipsec_vpn_required": false,
+  "poe_ap_count": 120,
+  "local_asn": 65001,
+  "peer_asn": 65100,
+  "links": [
+    {
+      "name": "Access_Desk_Drops_BldgA",
+      "role": "access",
+      "distance_m": 75.0,
+      "bandwidth_gbps": 10.0,
+      "requested_media": "auto",
+      "redundant": false,
+      "poe_required": true
+    },
+    {
+      "name": "Backbone_Core_To_BldgB",
+      "role": "backbone",
+      "distance_m": 240.0,
+      "bandwidth_gbps": 10.0,
+      "requested_media": "auto",
+      "redundant": true,
+      "poe_required": false
+    },
+    {
+      "name": "Backbone_Core_To_BldgC",
+      "role": "backbone",
+      "distance_m": 360.0,
+      "bandwidth_gbps": 10.0,
+      "requested_media": "auto",
+      "redundant": true,
+      "poe_required": false
+    }
+  ],
+  "subnets": [
+    {
+      "name": "Engineering_LAN",
+      "vlan_id": 10,
+      "hosts_required": 120,
+      "department": "Eng",
+      "security_zone": "internal",
+      "area_id": 0,
+      "poe_endpoints": 0
+    },
+    {
+      "name": "Office_WiFi",
+      "vlan_id": 20,
+      "hosts_required": 80,
+      "department": "Staff",
+      "security_zone": "internal",
+      "area_id": 0,
+      "poe_endpoints": 15
+    },
+    {
+      "name": "IoT_Sensors",
+      "vlan_id": 30,
+      "hosts_required": 30,
+      "department": "Facilities",
+      "security_zone": "iot",
+      "area_id": 0,
+      "poe_endpoints": 0
+    },
+    {
+      "name": "OOB_Management",
+      "vlan_id": 99,
+      "hosts_required": 12,
+      "department": "IT",
+      "security_zone": "management",
+      "area_id": 0,
+      "poe_endpoints": 0
+    }
+  ]
+}

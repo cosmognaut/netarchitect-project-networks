@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netarchitect"
+version = "1.0.0"
+description = "Algorithmic Network Planning & Self-Explaining Architecture Engine (CIC-307)"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.scripts]
+netarchitect = "netarchitect.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
